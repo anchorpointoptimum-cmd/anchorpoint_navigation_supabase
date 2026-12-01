@@ -381,7 +381,7 @@ def get_assistant_response(messages_list):
     full_messages.extend(api_messages)
     try:
         response = groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=full_messages,
             temperature=0.7,
             max_tokens=500
@@ -421,7 +421,7 @@ Example response:
 """
     try:
         resp1 = groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[{"role": "user", "content": extraction_prompt}],
             temperature=0.2,
             max_tokens=300
@@ -440,7 +440,7 @@ Conversation:
 {conversation_text}
 """
         resp2 = groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[{"role": "user", "content": quantification_prompt}],
             temperature=0.2,
             max_tokens=100
@@ -913,7 +913,7 @@ if len(assistant_msgs) >= 3 and "summary_shown" not in st.session_state:
                 conv_text += f"{m['role'].upper()}: {m['content']}\n\n"
         with st.spinner("Generating summary..."):
             summary_response = groq_client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
+               model="openai/gpt-oss-120b",
                 messages=[
                     {"role": "system", "content": "Generate a brief operational gap summary with exactly these sections: Gap Type, Key Insight, Suggested First Step, Relevant Asset. Use markdown bullets."},
                     {"role": "user", "content": f"Conversation:\n{conv_text}"}
